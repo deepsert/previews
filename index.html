@@ -1,0 +1,585 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>EMS Study Hub — Hero Preview</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,500;9..40,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: #F4F8FC; font-family: 'Inter', -apple-system, sans-serif; }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      background: linear-gradient(160deg, #F4F8FC 0%, #E1ECF4 55%, #B8D2E4 100%);
+      padding: 64px 24px;
+    }
+
+    .hero__inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 72px;
+      align-items: center;
+      width: 100%;
+    }
+
+    /* ── LEFT: product visual ── */
+    .hero__img-wrap {
+      position: relative;
+    }
+
+    .hero__product-card {
+      background: #fff;
+      border-radius: 20px;
+      box-shadow:
+        0 32px 80px rgba(14,46,72,.2),
+        0 6px 20px rgba(14,46,72,.1);
+      overflow: hidden;
+    }
+
+    /* Mockup top bar */
+    .pcard__bar {
+      background: #0E2E48;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .pcard__dots { display: flex; gap: 6px; }
+    .pcard__dots span {
+      width: 11px; height: 11px;
+      border-radius: 50%;
+      background: rgba(255,255,255,.18);
+    }
+    .pcard__title {
+      flex: 1;
+      text-align: center;
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 700;
+      font-size: 13px;
+      color: rgba(255,255,255,.7);
+      letter-spacing: .04em;
+    }
+    .pcard__badge {
+      background: rgba(45,125,184,.35);
+      color: #9DC9CD;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    /* Mockup body */
+    .pcard__body {
+      padding: 28px 24px 24px;
+      background: #fff;
+    }
+
+    /* Readiness ring + greeting */
+    .pcard__welcome {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 22px;
+    }
+    .pcard__greeting-kicker {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: #1A4F7A;
+      margin-bottom: 4px;
+    }
+    .pcard__greeting-name {
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 700;
+      font-size: 19px;
+      color: #11393D;
+      margin-bottom: 3px;
+    }
+    .pcard__greeting-sub {
+      font-size: 12px;
+      color: #3F5C5F;
+    }
+    .pcard__ring {
+      position: relative;
+      width: 68px; height: 68px;
+      flex: none;
+    }
+    .pcard__ring svg { transform: rotate(-90deg); }
+    .pcard__ring-label {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-family: 'DM Sans', sans-serif;
+    }
+    .pcard__ring-label strong { font-size: 16px; font-weight: 700; color: #11393D; line-height: 1; }
+    .pcard__ring-label small { font-size: 9px; color: #3F5C5F; margin-top: 1px; }
+
+    /* Domain bars */
+    .pcard__domains {
+      background: #F4F8FC;
+      border: 1px solid #BFD3E3;
+      border-radius: 12px;
+      padding: 16px 18px;
+      margin-bottom: 16px;
+    }
+    .pcard__domain-heading {
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 700;
+      font-size: 13px;
+      color: #11393D;
+      margin-bottom: 12px;
+    }
+    .pcard__domain-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 9px;
+      font-size: 11.5px;
+      color: #3F5C5F;
+    }
+    .pcard__domain-row:last-child { margin-bottom: 0; }
+    .pcard__domain-row span:first-child { flex: 1; }
+    .pcard__domain-row strong { font-weight: 600; color: #11393D; min-width: 30px; text-align: right; }
+    .pcard__bar-track { flex: 2; height: 5px; background: #BFD3E3; border-radius: 3px; overflow: hidden; }
+    .pcard__bar-fill { height: 100%; background: #1A4F7A; border-radius: 3px; }
+
+    /* Tool chips */
+    .pcard__tools {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .pcard__tool {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: #E1ECF4;
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 11px;
+      font-weight: 600;
+      color: #1A4F7A;
+    }
+
+    /* Floating badges */
+    .hero__float {
+      position: absolute;
+      background: #fff;
+      border-radius: 12px;
+      box-shadow: 0 10px 28px rgba(14,46,72,.16);
+      padding: 11px 16px;
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      font-family: 'Inter', sans-serif;
+      z-index: 2;
+    }
+    .hero__float-icon {
+      width: 34px; height: 34px;
+      border-radius: 9px;
+      background: #E1ECF4;
+      color: #1A4F7A;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 15px; flex: none;
+    }
+    .hero__float strong { display: block; font-size: 12.5px; font-weight: 600; color: #11393D; }
+    .hero__float small { font-size: 11px; color: #3F5C5F; }
+    .hero__float--tl { top: -18px; left: -22px; }
+    .hero__float--br { bottom: -18px; right: -22px; }
+
+    /* ── RIGHT: product copy ── */
+    .hero__copy {}
+
+    .hero__badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255,255,255,.75);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      border: 1px solid rgba(26,79,122,.22);
+      border-radius: 999px;
+      padding: 7px 16px;
+      font-size: 12.5px;
+      font-weight: 500;
+      color: #1A4F7A;
+      margin-bottom: 20px;
+    }
+    .hero__badge-spark {
+      color: #2D7DB8;
+      font-style: normal;
+      animation: pulse 2.2s ease-in-out infinite;
+    }
+    @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:.35} }
+    @media (prefers-reduced-motion: reduce) { .hero__badge-spark { animation: none; } }
+
+    .hero__kicker {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: #1A4F7A;
+      margin-bottom: 10px;
+    }
+
+    .hero__h1 {
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 700;
+      font-size: 52px;
+      line-height: 1.07;
+      letter-spacing: -0.022em;
+      color: #11393D;
+      margin-bottom: 20px;
+    }
+    .hero__h1 em {
+      font-style: normal;
+      color: #1A4F7A;
+    }
+
+    .hero__lead {
+      font-size: 17px;
+      line-height: 1.65;
+      color: #3F5C5F;
+      margin-bottom: 28px;
+      max-width: 50ch;
+    }
+
+    /* Rating row */
+    .hero__rating {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 28px;
+      font-size: 13.5px;
+      color: #3F5C5F;
+    }
+    .hero__stars { color: #F2B33D; letter-spacing: 1px; font-size: 16px; }
+    .hero__rating strong { color: #11393D; font-weight: 600; }
+
+    /* Price */
+    .hero__price-row {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+    .hero__price {
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 700;
+      font-size: 42px;
+      color: #0E2E48;
+      letter-spacing: -0.02em;
+      line-height: 1;
+    }
+    .hero__price sup { font-size: 22px; vertical-align: super; }
+    .hero__price-suffix {
+      font-size: 15px;
+      color: #3F5C5F;
+    }
+
+    /* CTA */
+    .hero__ctas {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+    .hero__btn {
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 700;
+      font-size: 16px;
+      line-height: 1;
+      text-decoration: none !important;
+      border-radius: 10px;
+      padding: 18px 30px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      cursor: pointer;
+      transition: background .15s ease, transform .15s ease, box-shadow .15s ease;
+    }
+    .hero__btn--primary,
+    .hero__btn--primary:link,
+    .hero__btn--primary:visited {
+      background: #1A4F7A;
+      color: #fff !important;
+      box-shadow: 0 6px 20px rgba(26,79,122,.30);
+    }
+    .hero__btn--primary:hover {
+      background: #143D60;
+      color: #fff !important;
+      transform: translateY(-1px);
+      box-shadow: 0 10px 28px rgba(26,79,122,.38);
+    }
+    .hero__btn--ghost,
+    .hero__btn--ghost:link,
+    .hero__btn--ghost:visited {
+      background: transparent;
+      color: #1A4F7A !important;
+      border: 1.5px solid #1A4F7A;
+    }
+    .hero__btn--ghost:hover {
+      background: rgba(26,79,122,.07);
+      color: #1A4F7A !important;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .hero__btn { transition: none; }
+      .hero__btn:hover { transform: none; }
+    }
+
+    .hero__note {
+      font-size: 12.5px;
+      color: #3F5C5F;
+      margin-bottom: 28px;
+    }
+
+    /* Trust row */
+    .hero__trust {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+      padding-top: 20px;
+      border-top: 1px solid #BFD3E3;
+    }
+    .hero__trust-item {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 13px;
+      color: #3F5C5F;
+    }
+    .hero__trust-item svg { flex: none; color: #1A4F7A; }
+
+    /* ── STATS BAND ── */
+    .hero__stats-wrap {
+      background: linear-gradient(160deg, #F4F8FC 0%, #E1ECF4 55%, #B8D2E4 100%);
+      padding: 0 24px 72px;
+    }
+    .hero__stats {
+      max-width: 1200px;
+      margin: 0 auto;
+      background: rgba(255,255,255,.62);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 1px solid rgba(26,79,122,.14);
+      border-radius: 16px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      padding: 28px 32px;
+      text-align: center;
+    }
+    .hero__stat strong {
+      display: block;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 28px;
+      font-weight: 700;
+      color: #0E2E48;
+      letter-spacing: -0.02em;
+    }
+    .hero__stat span {
+      font-size: 13px;
+      color: #3F5C5F;
+      margin-top: 3px;
+      display: block;
+      line-height: 1.4;
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 1024px) {
+      .hero__inner { grid-template-columns: 1fr; gap: 48px; }
+      .hero__h1 { font-size: 42px; }
+      .hero__float { display: none; }
+      .hero { min-height: auto; padding: 56px 24px 64px; }
+      .hero__stats { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 600px) {
+      .hero { padding: 44px 16px 52px; }
+      .hero__h1 { font-size: 32px; line-height: 1.12; }
+      .hero__lead { font-size: 15.5px; }
+      .hero__price { font-size: 36px; }
+      .hero__ctas { flex-direction: column; }
+      .hero__btn { width: 100%; }
+      .hero__stats-wrap { padding: 0 16px 52px; }
+      .hero__stats { grid-template-columns: repeat(2,1fr); gap: 12px; padding: 20px; }
+      .hero__stat strong { font-size: 22px; }
+    }
+  </style>
+</head>
+<body>
+
+<section class="hero">
+  <div class="hero__inner">
+
+    <!-- LEFT: product visual -->
+    <div class="hero__img-wrap">
+      <div class="hero__product-card">
+        <!-- Mockup bar -->
+        <div class="pcard__bar">
+          <div class="pcard__dots"><span></span><span></span><span></span></div>
+          <div class="pcard__title">EMS Study Hub — Dashboard</div>
+          <div class="pcard__badge">PARAMEDIC</div>
+        </div>
+
+        <!-- Mockup content -->
+        <div class="pcard__body">
+          <!-- Welcome + ring -->
+          <div class="pcard__welcome">
+            <div>
+              <div class="pcard__greeting-kicker">Paramedic Track</div>
+              <div class="pcard__greeting-name">Good evening, Jordan.</div>
+              <div class="pcard__greeting-sub">Your readiness is moving in the right direction.</div>
+            </div>
+            <!-- SVG ring -->
+            <div class="pcard__ring">
+              <svg width="68" height="68" viewBox="0 0 68 68">
+                <circle cx="34" cy="34" r="28" fill="none" stroke="#E1ECF4" stroke-width="7"/>
+                <circle cx="34" cy="34" r="28" fill="none" stroke="#1A4F7A" stroke-width="7"
+                  stroke-dasharray="175.9" stroke-dashoffset="42.2"
+                  stroke-linecap="round"/>
+              </svg>
+              <div class="pcard__ring-label">
+                <strong>76%</strong>
+                <small>Ready</small>
+              </div>
+            </div>
+          </div>
+
+          <!-- Domain bars -->
+          <div class="pcard__domains">
+            <div class="pcard__domain-heading">Domain Readiness</div>
+            <div class="pcard__domain-row">
+              <span>Airway &amp; Ventilation</span>
+              <strong>84%</strong>
+              <div class="pcard__bar-track"><div class="pcard__bar-fill" style="width:84%"></div></div>
+            </div>
+            <div class="pcard__domain-row">
+              <span>Cardiology &amp; Resuscitation</span>
+              <strong>72%</strong>
+              <div class="pcard__bar-track"><div class="pcard__bar-fill" style="width:72%"></div></div>
+            </div>
+            <div class="pcard__domain-row">
+              <span>Trauma</span>
+              <strong>65%</strong>
+              <div class="pcard__bar-track"><div class="pcard__bar-fill" style="width:65%"></div></div>
+            </div>
+            <div class="pcard__domain-row">
+              <span>Clinical Judgment</span>
+              <strong>58%</strong>
+              <div class="pcard__bar-track"><div class="pcard__bar-fill" style="width:58%"></div></div>
+            </div>
+          </div>
+
+          <!-- Tool chips -->
+          <div class="pcard__tools">
+            <span class="pcard__tool">? Question Bank</span>
+            <span class="pcard__tool">▣ Mock Exams</span>
+            <span class="pcard__tool">✚ Clinical Judgment</span>
+            <span class="pcard__tool">⌁ ECG Drills</span>
+            <span class="pcard__tool">◇ Flashcards</span>
+            <span class="pcard__tool">⚗ Pharm Games</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Floating badges -->
+      <div class="hero__float hero__float--tl" aria-hidden="true">
+        <div class="hero__float-icon">✓</div>
+        <div><strong>Current blueprint</strong><small>Updated April 2025</small></div>
+      </div>
+      <div class="hero__float hero__float--br" aria-hidden="true">
+        <div class="hero__float-icon">↗</div>
+        <div><strong>Readiness +8%</strong><small>This week</small></div>
+      </div>
+    </div>
+
+    <!-- RIGHT: product copy -->
+    <div class="hero__copy">
+      <div class="hero__badge">
+        <i class="hero__badge-spark" aria-hidden="true">✦</i>
+        Built for the current NREMT blueprints
+      </div>
+
+      <div class="hero__kicker">EMS Study Hub</div>
+
+      <h1 class="hero__h1">
+        Train for the NREMT<br><em>you're actually taking.</em>
+      </h1>
+
+      <p class="hero__lead">
+        One prep system for EMT, AEMT, and Paramedic — with adaptive questions, exam simulations, TEI training, clinical judgment scenarios, and a live readiness score for every domain.
+      </p>
+
+      <!-- Rating -->
+      <div class="hero__rating">
+        <span class="hero__stars">★★★★★</span>
+        <strong>4.9</strong>
+        <span>· 1,200+ students</span>
+      </div>
+
+      <!-- Price -->
+      <div class="hero__price-row">
+        <div class="hero__price"><sup>$</sup>39</div>
+        <div class="hero__price-suffix">/ month<br>All 3 cert levels included</div>
+      </div>
+
+      <!-- CTAs -->
+      <div class="hero__ctas">
+        <a class="hero__btn hero__btn--primary" href="#">Start preparing now →</a>
+        <a class="hero__btn hero__btn--ghost" href="#">See what's inside</a>
+      </div>
+
+      <p class="hero__note">Instant access · Cancel anytime · No upgrade fees between levels</p>
+
+      <!-- Trust signals -->
+      <div class="hero__trust">
+        <div class="hero__trust-item">
+          <svg width="16" height="16" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="m4 9 3 3 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          EMT, AEMT &amp; Paramedic
+        </div>
+        <div class="hero__trust-item">
+          <svg width="16" height="16" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="m4 9 3 3 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          11 integrated study tools
+        </div>
+        <div class="hero__trust-item">
+          <svg width="16" height="16" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="m4 9 3 3 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Fresh content every month
+        </div>
+        <div class="hero__trust-item">
+          <svg width="16" height="16" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="m4 9 3 3 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          3,000+ practice questions
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- Stats band -->
+<div class="hero__stats-wrap">
+  <div class="hero__stats" aria-label="Platform facts">
+    <div class="hero__stat"><strong>3,000+</strong><span>Questions across all levels</span></div>
+    <div class="hero__stat"><strong>3</strong><span>Certification levels included</span></div>
+    <div class="hero__stat"><strong>11</strong><span>Integrated study tools</span></div>
+    <div class="hero__stat"><strong>Monthly</strong><span>New exams, scenarios &amp; cards</span></div>
+  </div>
+</div>
+
+</body>
+</html>
